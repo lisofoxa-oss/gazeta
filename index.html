@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Gazeta e Ksamilit</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#f4edd4;--paper-dark:#e8dfc4;--paper-edge:#d8cfa8;
+  --ink:#1a1510;--ink-soft:#3a3020;--ink-light:#6a5a40;
+  --red:#8a2020;--red-lt:#a83030;
+  --rule:rgba(26,21,16,.2);--rule-thick:rgba(26,21,16,.5);
+}
+html{scroll-behavior:smooth}
+body{
+  width:100%;min-height:100vh;
+  background:var(--paper);color:var(--ink);
+  font-family:'Lora',Georgia,serif;font-size:15px;line-height:1.55;
+  -webkit-font-smoothing:auto;
+}
+
+/* TEXTURE */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(26,21,16,.015) 3px,rgba(26,21,16,.015) 4px),
+    radial-gradient(ellipse at 30% 20%,rgba(200,180,140,.15) 0%,transparent 60%),
+    radial-gradient(ellipse at 80% 80%,rgba(180,160,120,.1) 0%,transparent 50%);
+}
+
+.page{position:relative;z-index:1;max-width:680px;width:100%;margin:0 auto;padding:0 20px}
+
+/* TICKER */
+.ticker-wrap{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:var(--red);color:var(--paper);
+  font-family:'Lora',serif;font-size:12px;font-weight:700;
+  letter-spacing:.5px;overflow:hidden;height:28px;
+  display:flex;align-items:center;
+  border-bottom:2px solid #6a1515;
+}
+.ticker-label{
+  background:#6a1515;padding:0 12px;height:100%;
+  display:flex;align-items:center;white-space:nowrap;
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;flex-shrink:0;
+}
+.ticker-scroll{
+  display:flex;align-items:center;overflow:hidden;flex:1;
+}
+.ticker-text{
+  white-space:nowrap;
+  animation:tickerMove 35s linear infinite;
+  padding-left:100%;
+}
+@keyframes tickerMove{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+
+/* HEADER */
+.mast{text-align:center;padding:44px 10px 16px;border-bottom:3px double var(--rule-thick)}
+.mast-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--ink-light);margin-bottom:6px;font-style:italic}
+.mast-title{
+  font-family:'Playfair Display',serif;font-size:clamp(32px,9vw,56px);
+  font-weight:900;letter-spacing:1px;line-height:1;
+  color:var(--ink);margin-bottom:4px;
+}
+.mast-subtitle{font-style:italic;font-size:clamp(11px,2.8vw,14px);color:var(--ink-light);letter-spacing:1px}
+.mast-motto{font-size:10px;color:var(--ink-light);margin-top:6px;letter-spacing:2px;text-transform:uppercase}
+
+/* RULES */
+.rule{height:1px;background:var(--rule);margin:16px 0}
+.rule-thick{height:2px;background:var(--rule-thick);margin:16px 0}
+.rule-double{border-top:2px solid var(--rule-thick);border-bottom:1px solid var(--rule);height:5px;margin:16px 0}
+
+/* HEADLINES */
+.headline{
+  font-family:'Playfair Display',serif;font-weight:900;
+  color:var(--ink);line-height:1.15;margin-bottom:6px;
+}
+.h-mega{font-size:clamp(28px,7vw,44px);text-align:center;margin:16px 0 8px}
+.h-large{font-size:clamp(22px,5.5vw,32px)}
+.h-medium{font-size:clamp(18px,4.5vw,24px)}
+.h-small{font-size:clamp(15px,3.8vw,19px)}
+
+.subhead{font-style:italic;color:var(--ink-light);font-size:14px;margin-bottom:10px}
+.byline{font-size:11px;color:var(--ink-light);font-style:italic;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px}
+
+/* ARTICLES */
+.article{margin-bottom:20px}
+.article p{margin-bottom:8px;text-align:justify;hyphens:auto}
+.article .dropcap::first-letter{
+  font-family:'Playfair Display',serif;font-size:48px;font-weight:900;
+  float:left;line-height:.8;margin:4px 8px 0 0;color:var(--red);
+}
+
+/* COLUMNS */
+.cols-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.col-divider{width:1px;background:var(--rule)}
+@media(max-width:500px){.cols-2{grid-template-columns:1fr;gap:14px}}
+
+/* PULL QUOTE */
+.pullquote{
+  text-align:center;padding:16px 20px;margin:14px 0;
+  border-top:2px solid var(--rule-thick);border-bottom:2px solid var(--rule-thick);
+  font-family:'Playfair Display',serif;font-size:clamp(16px,4vw,22px);
+  font-style:italic;color:var(--ink-soft);line-height:1.4;
+}
+
+/* IMAGE PLACEHOLDER */
+.img-block{
+  background:var(--paper-dark);border:1px solid var(--paper-edge);
+  padding:10px;margin:12px 0;text-align:center;
+}
+.img-placeholder{
+  background:var(--paper-edge);padding:30px 20px;font-size:40px;
+  border:1px dashed var(--rule);
+}
+.img-caption{font-size:11px;font-style:italic;color:var(--ink-light);margin-top:6px}
+
+/* SIDEBAR BOX */
+.sidebar{
+  background:var(--paper-dark);border:1px solid var(--paper-edge);
+  padding:16px;margin:14px 0;
+}
+.sidebar-t{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-bottom:8px;color:var(--red)}
+.sidebar p{font-size:13px;margin-bottom:6px}
+
+/* AD BOX */
+.ad{
+  border:2px solid var(--ink);padding:16px;margin:16px 0;
+  text-align:center;
+}
+.ad-t{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:4px}
+.ad-text{font-size:12px;color:var(--ink-soft);font-style:italic}
+
+/* WEATHER */
+.weather{
+  display:flex;gap:12px;align-items:center;
+  padding:12px 16px;background:var(--paper-dark);
+  border:1px solid var(--paper-edge);margin:12px 0;
+  font-size:13px;
+}
+.weather-icon{font-size:28px}
+
+/* CLASSIFIED */
+.classified{
+  border:1px solid var(--rule);padding:12px;margin-bottom:10px;
+  font-size:12px;text-align:center;color:var(--ink-soft);
+}
+.classified strong{color:var(--red);font-weight:700}
+
+/* FOOTER */
+.paper-footer{
+  text-align:center;padding:20px;margin-top:20px;
+  border-top:3px double var(--rule-thick);
+  font-size:11px;color:var(--ink-light);font-style:italic;
+}
+
+/* STAMP */
+.stamp{
+  display:inline-block;border:3px solid var(--red);
+  color:var(--red);font-family:'Playfair Display',serif;
+  font-weight:900;font-size:12px;letter-spacing:2px;
+  text-transform:uppercase;padding:4px 12px;
+  transform:rotate(-3deg);opacity:.7;
+}
+
+@media(max-width:420px){
+  .page{padding:0 14px}
+  .mast{padding:40px 6px 12px}
+  .article p{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-label">&#128680; Извънредно</div>
+  <div class="ticker-scroll">
+    <div class="ticker-text">
+      &#9888; ИЗВЪНРЕДНА НОВИНА: Българска туристка с невиждана красота пристигна в Ксамил. Морето промени цвета си от вълнение. &#128049; Котка в Банско отказва да яде, докато стопанката не се върне. &#127775; Розовата звезда над Йонийско море свети по-ярко от обикновено. &#9888; Всички рибари в региона хвърлиха мрежите и гледат към плажа. &#128664; Задръстване на границата — всички искат да видят мистериозната пътничка. &#127754; Морето каза „Фалеминдерит" за първи път в историята.
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- MASTHEAD -->
+<div class="mast">
+  <div class="mast-top">
+    <span>Бр. 1 &#8226; Извънредно издание</span>
+    <span>Цена: 1 усмивка</span>
+  </div>
+  <div class="mast-title">GAZETA E KSAMILIT</div>
+  <div class="mast-subtitle">Газета е Ксамилит &#8226; Вестникът на Ксамил</div>
+  <div class="mast-motto">&#171;Истината, цялата истина и нищо освен котки&#187;</div>
+</div>
+
+<!-- MAIN HEADLINE -->
+<div class="rule-double"></div>
+
+<div class="headline h-mega">МОРЕТО ПРОМЕНИ ЦВЕТА СИ: «ИСКАМ ДА ИЗГЛЕЖДАМ ПО-ДОБРЕ ЗА НЕЯ»</div>
+<div class="subhead" style="text-align:center">Йонийско море официално потвърди, че се е опитало да стане «по-синьо» заради новопристигнала туристка от Банско</div>
+<div class="byline" style="text-align:center">От специалния ни кореспондент &#8226; Ксамил</div>
+
+<div class="article">
+  <p class="dropcap">Безпрецедентно природно явление разтърси крайбрежието на Ксамил тази седмица. Йонийско море, известно с кристално чистите си води, внезапно стана с 47% по-синьо, отколкото е регистрирано в целия Средиземноморски басейн. Учените бяха объркани, докато рибарите не дадоха простото обяснение: «Тя пристигна.»</p>
+  <p>«Тя» е Алиса — млада българка от Банско, която пристигна в Ксамил с цялото си семейство след осемчасово пътуване. Според свидетели морето е променило цвета си в момента, в който тя е стъпила на плажа.</p>
+  <p>«Аз съм рибар от 40 години», каза Ахмед, 63, от Ксамил. «Виждал съм всякакви неща — делфини, акули, дори русалка онзи път, но оказа се медуза. Но морето да се <em>изчерви от притеснение</em>? Това е за първи път.»</p>
+</div>
+
+<div class="pullquote">«Не знам какво стана. Просто исках да си намокря краката. Морето ли? Не, не знам защо е толкова синьо.»<br>— Алиса, 2026</div>
+
+<div class="rule-thick"></div>
+
+<!-- TWO COLUMNS -->
+<div class="cols-2">
+  <div>
+    <div class="headline h-small">ГРАНИЧЕН ПУНКТ КАКАВИЯ: РЕКОРДЕН ЗАДРЪСТВАНЕ</div>
+    <div class="byline">Граница Гърция—Албания</div>
+    <div class="article">
+      <p>Граничният пункт Какавия отчете забавяне от 45 минути, след като всички митничарки поискаха «да видят момичето с котешките очи от българския автомобил».</p>
+      <p>Един от служителите признал, че е проверявал паспорта три пъти — не защото е имало проблем, а «защото снимката беше хубава и исках да я видя пак».</p>
+      <p>Албанските власти обмислят нов закон: «За особено красиви туристи — бърза лента.»</p>
+    </div>
+  </div>
+  <div>
+    <div class="headline h-small">ВСИЧКИ МОМИЧЕТА В КСАМИЛ ПОДАДОХА ОСТАВКИ</div>
+    <div class="byline">Отдел «Конкуренция»</div>
+    <div class="article">
+      <p>Според непотвърдена, но вероятно точна информация, всички млади жени в Ксамил са «временно напуснали пляжа» след пристигането на българската туристка.</p>
+      <p>«Няма смисъл», каза Елира, 22, от Саранда. «Аз цяла година се готвих за лятото. Тя дойде и просто... съществува. Как да се конкурирам с това?»</p>
+      <p>Местните момчета отказаха коментар, тъй като бяха заети да се «правят, че не гледат».</p>
+    </div>
+  </div>
+</div>
+
+<div class="rule-double"></div>
+
+<!-- SCRATCHED LEGS -->
+<div class="headline h-large">ДРАМАТИЧЕН ИНЦИДЕНТ: НОЖКИ БЯХА ОДРАСКАНИ В ХРАСТИ</div>
+<div class="subhead">Храстите отказаха да коментират, но изглеждаха виновни</div>
+<div class="byline">От отдел «Криминална хроника»</div>
+
+<div class="article">
+  <p class="dropcap">Полицията в Ксамил разследва случай на «нападение от неизвестна флора» след като туристка от Банско получи драскотини по краката, минавайки през храсти по пътя към скрит плаж.</p>
+  <p>Пострадалата Алиса описа инцидента: «Просто минавах. Храстите ме хванаха за краката. Мисля, че просто искаха внимание.»</p>
+  <p>Екип от ботаници беше изпратен на място. Техният доклад: «Храстите са средиземноморски маквис. Те обикновено не нападат хора. Предполагаме, че са искали да спрат момичето, защото е трябвало да направят снимка за Инстаграм.»</p>
+  <p>Местната аптека съобщи за рекорден ръст на продажбите на пластири — «с котенца», по специална заявка.</p>
+</div>
+
+<div class="img-block">
+  <div class="img-placeholder">&#127795;&#128018;&#128694;&#8205;&#9792;&#65039;&#128165;</div>
+  <div class="img-caption">Реконструкция на инцидента. Художник: неизвестен (но вероятно самата пострадала, защото рисува добре)</div>
+</div>
+
+<div class="rule"></div>
+
+<!-- CAT NEWS -->
+<div class="headline h-medium">КОТКА В БАНСКО ОБЯВИ ГЛАДНА СТАЧКА</div>
+<div class="subhead">«Няма да ям, докато тя не се върне» — заяви котката чрез мяукане</div>
+<div class="byline">Кореспондент в Банско</div>
+
+<div class="article">
+  <p>Тревожни новини от Банско: домашната котка на Алиса отказва храна вече трети ден. Котката, чието име не разкриваме по нейна изрична молба (но намекваме, че е <em>много сладка</em>), седи на прозореца и гледа в посоката на Албания.</p>
+  <p>«Сложихме й най-хубавата храна», разказва семейството. «Дори й купихме нова играчка — мишка с камбанка. Тя я помириса, въздъхна тежко и се върна на прозореца.»</p>
+  <p>Ветеринар от Банско обясни: «Това е класически случай на 'где ми е човекът'. Котките могат да усетят своя стопанин на разстояние до 800 километра. Тази котка просто чака.»</p>
+  <p>При последна проверка котката все пак е изяла малко — «но само от чиния на стопанката и с изражение на протест».</p>
+</div>
+
+<div class="sidebar">
+  <div class="sidebar-t">&#128202; Резултати от анкета</div>
+  <p>Попитахме жителите на Ксамил: «Кое е най-красивото нещо в Ксамил?»</p>
+  <p>&#127754; Морето — 12%</p>
+  <p>&#127965; Островите — 8%</p>
+  <p>&#127773; Залезите — 5%</p>
+  <p>&#128008; Новата туристка от България — <strong style="color:var(--red)">75%</strong></p>
+</div>
+
+<div class="rule-thick"></div>
+
+<!-- DRAWING ARTICLE -->
+<div class="cols-2">
+  <div>
+    <div class="headline h-small">ХУДОЖНИЧКА РИСУВА МОРЕТО — МОРЕТО СЕ ПРИТЕСНИ</div>
+    <div class="article">
+      <p>Туристката Алиса беше забелязана да рисува на плажа. Според свидетели морето «спря вълните за момент», за да не развали рисунката.</p>
+      <p>«Виждал съм художници преди», каза собственик на плажен бар. «Но никога не съм виждал морето да позира. Тя нещо му каза и то замря. Сериозно.»</p>
+      <p>Рисунката не беше показана на журналисти, но според слухове изобразява «два котика на плаж, гледащи залеза».</p>
+    </div>
+  </div>
+  <div>
+    <div class="headline h-small">ТЕНИС НОВИНИ: РИБАРСКА МРЕЖА ОБЪРКАНА С ТЕНИС МРЕЖА</div>
+    <div class="article">
+      <p>Местен рибар се оплака, че мрежата му е била «отвлечена» от момиче, което «правеше странни движения с ръце» на плажа.</p>
+      <p>Разследването установи, че Алиса просто е тренирала подаване без ракета, използвайки въображаема топка.</p>
+      <p>Рибарят беше впечатлен: «Движенията бяха перфектни. Никога не съм виждал толкова елегантно подаване. Дадох й мрежата — заслужава я.»</p>
+    </div>
+  </div>
+</div>
+
+<div class="rule-double"></div>
+
+<!-- FAIRY TALE SECTION -->
+<div class="headline h-medium">ЛИТЕРАТУРЕН РАЗДЕЛ: РОЗОВАТА ЗВЕЗДА ГОРЯ РЕКОРДНО ЯРКО НАД КСАМИЛ</div>
+<div class="byline">Астрономически отдел</div>
+
+<div class="article">
+  <p class="dropcap">Астрономи от Тирана потвърдиха необичайно явление: звезда с розов оттенък е наблюдавана над Ксамил за седми пореден ден. Звездата свети точно над един конкретен хотел и, според наблюдатели, «мига два пъти на всеки пет минути».</p>
+  <p>«Не мога да го обясня научно», каза проф. Кастриот Хоксха от Тиранската обсерватория. «Но имам теория: някъде далеч, може би в Русия, има кот, който гледа същата звезда. И звездата свети за двамата.»</p>
+  <p>Когато попитахме Алиса дали знае нещо за звездата, тя се усмихна и каза: «Знам. Тя винаги свети. Дори през облаците.»</p>
+</div>
+
+<div class="pullquote">«Разстоянието е просто разстояние. А любовта е любов. И тя не се изключва.»<br>— из неизвестна приказка, която обаче някой много добре познава</div>
+
+<div class="rule"></div>
+
+<!-- WEATHER -->
+<div class="headline h-small">&#127780; ПРОГНОЗА ЗА ВРЕМЕТО</div>
+<div class="weather">
+  <div class="weather-icon">&#127774;</div>
+  <div>
+    <strong>Ксамил:</strong> Слънчево, 24°C. Вятър — лек, романтичен. Вероятност за дъжд: 0%. Вероятност за усмивки: 100%. Морето: топло за гледане, хладно за къпане, идеално за рисуване.
+  </div>
+</div>
+
+<div class="rule"></div>
+
+<!-- ADS -->
+<div class="ad">
+  <div class="ad-t">&#128049; ТЪРСИ СЕ: КОТЕШКИ ПРЕВОДАЧ &#128008;</div>
+  <div class="ad-text">Спешно се търси специалист, който може да преведе от «мяу» на руски. Задача: обяснете на котка в Банско, че стопанката ще се върне скоро. Заплащане: неограничено мъркане. Обаждане: ☎ 1-800-MEOW</div>
+</div>
+
+<div class="classified">
+  <strong>ОБЯВА:</strong> Продавам слънчеви очила, ползвани веднъж. Причина за продажба: срещнах момиче на плажа и вече нямам нужда от слънце — тя свети достатъчно. Цена: договаряне. Сериозни купувачи.
+</div>
+
+<div class="classified">
+  <strong>ИЗГУБЕНО И НАМЕРЕНО:</strong> Намерено: едно сърце, изгубено в района на Ксамил. Ако сте собственикът — не го търсете, то вече си е намерило нов дом. Приема се. Благодарим.
+</div>
+
+<div class="classified">
+  <strong>КУРСОВЕ:</strong> «Как да нарисуваш котка за 5 минути» — безплатен курс от българска художничка на плаж Бора Бора, всеки ден от 17:00. Материали: пясък и пръчка. Резултати: невероятни. Места: неограничени (но морето вече се записа).
+</div>
+
+<div class="rule-thick"></div>
+
+<!-- FINAL -->
+<div style="text-align:center;padding:16px 10px 8px">
+  <span class="stamp">Потвърдено от редакцията</span>
+</div>
+
+<div class="paper-footer">
+  Gazeta e Ksamilit &#8226; Основана 2026 г. &#8226; «Единственият вестник, на който морето е абонирано»<br>
+  Главен редактор: Алтаир &#8226; Коректор: Розовата звезда &#8226; Фотограф: Вятърът<br><br>
+  &#128156; Този вестник е отпечатан в ограничен тираж: 1 брой. За теб. &#128156;
+</div>
+
+</div>
+</body>
+</html>
